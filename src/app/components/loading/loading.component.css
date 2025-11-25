@@ -1,0 +1,33 @@
+.loading-overlay {
+  width: 100%;
+  height: 100%;
+
+  /* Fundo semi-transparente */
+  background-color: transparent;
+
+  /* Centraliza o spinner */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.spinner {
+  /* Tamanho do spinner */
+  width: 25px;
+  height: 25px;
+
+  /* A "mágica" do spinner */
+  border: 5px solid #f3f3f3; /* Cinza claro (a base) */
+  border-top: 5px solid #3498db; /* Azul (a parte que gira) */
+  border-radius: 50%;
+
+  /* Animação */
+  animation: spin 1s linear infinite;
+  z-index: 9999;
+}
+
+/* Define a animação de rotação */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

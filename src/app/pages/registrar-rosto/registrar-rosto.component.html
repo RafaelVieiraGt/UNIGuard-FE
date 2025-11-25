@@ -1,0 +1,18 @@
+
+<app-header></app-header>
+<app-modal
+    [isVisible]="openedModal"
+    [videoFrame]="videoFrame"
+    (onClose)="toggleModal()"
+></app-modal>
+<div class="flex justify-center items-center w-full h-[calc(100% - 96px)] gap-8 mt-8 py-3 px-6">
+    <div class="flex justify-center items-center flex-col w-full h-full  gap-8">
+        <h1 class="text-center text-3xl font-semibold text-gray-700 my-6">Posicione-se frente à câmera para realizar o cadastro!</h1>
+
+        <app-camera-container #camera></app-camera-container>
+
+        <button class="py-6 px-4 rounded-xl bg-gray-700 text-white font-3xl font-semibold" (click)="toggleModal()">
+                <span>Estou pronto!</span>
+        </button>
+    </div>
+</div>

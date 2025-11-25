@@ -1,0 +1,12 @@
+<div class="camera-container bg-gray-900 rounded-xl shadow-lg flex items-center justify-center overflow-hidden border-2 border-gray-700"
+    [style.width.px]="size" [style.height.px]="size">
+
+    @if (loading) {
+    <div class="w-full h-full flex justify-center items-center">
+        <h2 class=" text-3xl font-semibold text-gray-700 my-6 ">Carregando câmera...</h2>
+    </div>
+    } @else {
+    <video #videoElement class="w-full h-full object-cover" autoplay muted playsinline>
+    </video>
+    }
+</div>

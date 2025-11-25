@@ -1,0 +1,50 @@
+<app-header></app-header>
+<div class="flex justify-center items-center w-full h-[calc(100% - 96px)] gap-8 mt-8 py-3 px-6">
+
+    @if (logs.length > 0) {
+    <div class="flex justify-center items-center flex-col w-[50%] h-full gap-8">
+        <h1 class="text-center text-3xl font-semibold text-gray-700 my-6">Imagem do Usuário</h1>
+
+        <div class="flex justify-center items-center flex-row gap-8">
+            <img [src]="logs[0].photo" class="w-[400px] h-[400px]">
+
+            @if (logs[0].valid) {
+            <img [src]="logs[0].photo_db" class="w-[400px] h-[400px]">
+            }
+        </div>
+    </div>
+    }
+
+    <div class="h-full w-[50%] flex justify-center items-center">
+        @if (logs.length > 0 && logs[0].valid) {
+        <div class="w-[80%] flex flex-col justify-center gap-4 bg-gray-900 py-3 px-6 rounded-xl">
+            @if (!logs[0].procurado) {
+                <h1 class="text-3xl font-semibold text-white my-6">Autenticado!</h1>
+                <app-labeled-value label="Nome" [value]="logs[0].nome!" />
+                <app-labeled-value label="CPF" [value]="logs[0].cpf!" />
+            }
+
+            @if (logs[0].procurado) {
+                <h1 class="text-3xl font-semibold text-amber-500 my-6">ALERTA <mat-icon>warning</mat-icon></h1>
+                <span class="text-xl font-semibold text-amber-500 my-2">Mantenha a calma, o usuário autenticado possui uma mandato de prisão em aberto, as autoridades foram acionadas!</span>
+
+                @if (logs[0].identidade_diferente) {
+                    <span class="text-xl font-semibold text-amber-500 my-2">Essa é sua verdadeira identidade:</span>
+                    <span class="text-xl font-semibold text-amber-500 my-2">Nome: {{logs[0].nome_verdadeiro}}</span>
+                    <span class="text-xl font-semibold text-amber-500 my-2">CPF: {{logs[0].cpf_verdadeiro}}</span>
+                    <span class="text-xl font-semibold text-amber-500 my-2">{{logs[0].crime}}</span>
+                }
+            }
+        </div>
+        }
+
+        @if (logs.length > 0 && !logs[0].valid) {
+        <div class="w-[80%] flex flex-col justify-center gap-4 bg-gray-900 py-3 px-6 rounded-xl">
+            <h1 class="text-3xl font-semibold text-white my-6">Não Permitido!</h1>
+            <span class="text-xl font-semibold text-white my-6">O usuário da imagem não é o mesmo cadastrado no
+                sistema</span>
+        </div>
+        }
+
+    </div>
+</div>
